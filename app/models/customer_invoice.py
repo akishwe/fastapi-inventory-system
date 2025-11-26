@@ -1,0 +1,14 @@
+from sqlalchemy import Column, Integer, DateTime, ForeignKey, Numeric, String
+from datetime import datetime, timezone
+from app.core.database import Base
+
+
+class CustomerInvoice(Base):
+    __tablename__ = "customer_invoice"
+
+    id = Column(Integer, primary_key=True, index=True)
+    sales_order_id = Column(Integer, ForeignKey("sales_order.id"))
+    invoice_number = Column(String(120), nullable=False)
+    amount = Column(Numeric(12, 2), nullable=False)
+    issued_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    due_at = Column(DateTime(timezone=True))

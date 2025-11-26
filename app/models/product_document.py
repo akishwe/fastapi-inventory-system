@@ -1,0 +1,30 @@
+from sqlalchemy import Column, Integer, String, ForeignKey
+from app.core.database import Base
+
+class ProductDocument(Base):
+    __tablename__ = "product_document"
+    id = Column(Integer, primary_key=True, index=True)
+    product_id = Column(Integer, ForeignKey("product.id"), nullable=False)
+    document_type = Column(String(120), nullable=False)
+    file_path = Column(String(255), nullable=False)
+    description = Column(String(255))
+    mime_type = Column(String(100))
+    file_size = Column(Integer)
+    checksum = Column(String(64))
+    tags = Column(String(255))
+    version = Column(Integer, default=1)
+    is_active = Column(Integer, default=1)
+    is_archived = Column(Integer, default=0)
+    uploaded_at = Column(String(50))
+    uploaded_by = Column(String(100))
+    last_modified_at = Column(String(50))
+    last_modified_by = Column(String(100))
+    approval_status = Column(String(50), default="Pending")
+    approval_comments = Column(String(500))
+    reviewed_by = Column(String(100))
+    reviewed_at = Column(String(50))
+    language = Column(String(50))
+    region = Column(String(50))
+    storage_location = Column(String(255))
+    preview_url = Column(String(255))
+    thumbnail_url = Column(String(255))
